@@ -125,7 +125,7 @@ git push
 
 ## Live application
 
-The public Streamlit application link can be added here after the final deployment URL is confirmed.
+https://plantcare-ai-k15.streamlit.app/
 
 ## Limitations
 
