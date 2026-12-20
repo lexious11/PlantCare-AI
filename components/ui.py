@@ -1,9 +1,8 @@
-"""Presentation layer for the PlantCare AI Streamlit application."""
+"""Shared presentation, page styling, and layout components for PlantCare AI."""
 import streamlit as st
 
 
 def configure_page():
-    """Configure Streamlit and inject the custom PlantCare AI styling."""
     st.set_page_config(
         page_title="PlantCare AI | Plant Disease Classifier",
         page_icon="🌿",
@@ -22,13 +21,18 @@ def configure_page():
             --pc-green-soft: #EAF4ED;
             --pc-cream: #F7F8F2;
             --pc-ink: #1E2B24;
-            --pc-muted: #68766E;
+            --pc-muted: #53645A;
             --pc-border: #E2E9E2;
         }
 
         html, body, [class*="css"] {
             font-family: 'DM Sans', sans-serif;
             color: var(--pc-ink);
+        }
+
+        ::selection {
+            background: #1F6B4A;
+            color: #FFFFFF;
         }
 
         [data-testid="stAppViewContainer"] {
@@ -38,20 +42,27 @@ def configure_page():
         }
 
         [data-testid="stHeader"] {
-            background: rgba(250, 252, 248, 0.85);
+            background: rgba(250, 252, 248, 0.88);
         }
 
         .block-container {
             max-width: 1120px;
-            /* Leave enough space below Streamlit's top toolbar. */
             padding-top: 4.5rem;
             padding-bottom: 3rem;
         }
 
-        h1, h2, h3 {
+        h1, h2, h3, h4 {
             font-family: 'Manrope', sans-serif !important;
-            color: var(--pc-ink);
+            color: var(--pc-ink) !important;
             letter-spacing: -0.035em;
+        }
+
+        /* Default content text stays dark on the light page background.
+           Hero text is styled separately below to stay light on green. */
+        .main [data-testid="stMarkdownContainer"] p:not(.hero-copy),
+        .main [data-testid="stMarkdownContainer"] li,
+        .main label {
+            color: #263B2F;
         }
 
         .brand-row {
@@ -98,7 +109,7 @@ def configure_page():
         }
 
         .hero-kicker {
-            color: #CBE6D2;
+            color: #D9F0DF;
             font-size: 12px;
             font-weight: 700;
             text-transform: uppercase;
@@ -107,7 +118,7 @@ def configure_page():
         }
 
         .hero-title {
-            color: white !important;
+            color: #FFFFFF !important;
             font-family: 'Manrope', sans-serif;
             font-size: clamp(28px, 4vw, 43px);
             line-height: 1.12;
@@ -116,42 +127,62 @@ def configure_page():
             margin: 0 0 12px 0;
         }
 
-        .hero-copy {
+        /* High-specificity rule prevents Streamlit Markdown defaults from
+           turning the hero paragraph dark on its green background. */
+        div[data-testid="stMarkdownContainer"] .hero p.hero-copy,
+        .hero .hero-copy {
             max-width: 700px;
-            color: #E4F1E7;
+            color: #F0F8F1 !important;
+            -webkit-text-fill-color: #F0F8F1 !important;
             line-height: 1.65;
             font-size: 15px;
             margin: 0;
+            opacity: 1 !important;
+        }
+
+        .hero .hero-kicker {
+            color: #D9F0DF !important;
+            -webkit-text-fill-color: #D9F0DF !important;
+        }
+
+        .hero .hero-title {
+            color: #FFFFFF !important;
+            -webkit-text-fill-color: #FFFFFF !important;
+        }
+
+        .hero .hero-pill {
+            color: #FFFFFF !important;
+            -webkit-text-fill-color: #FFFFFF !important;
         }
 
         .hero-pill {
             display: inline-block;
             margin-top: 19px;
             padding: 7px 12px;
-            border: 1px solid rgba(255,255,255,0.28);
+            border: 1px solid rgba(255,255,255,0.38);
             border-radius: 999px;
-            color: #F1F8F2;
+            color: #FFFFFF !important;
             font-size: 12px;
-            background: rgba(255,255,255,0.09);
+            background: rgba(255,255,255,0.10);
         }
 
         .stat-card {
             border: 1px solid var(--pc-border);
             border-radius: 16px;
-            background: rgba(255,255,255,0.88);
+            background: rgba(255,255,255,0.92);
             padding: 16px 18px;
             min-height: 91px;
             box-shadow: 0 4px 15px rgba(35, 65, 45, 0.035);
         }
 
         .stat-label {
-            color: var(--pc-muted);
+            color: var(--pc-muted) !important;
             font-size: 12px;
             margin-bottom: 5px;
         }
 
         .stat-value {
-            color: var(--pc-green-dark);
+            color: var(--pc-green-dark) !important;
             font-family: 'Manrope', sans-serif;
             font-size: 21px;
             font-weight: 800;
@@ -161,27 +192,20 @@ def configure_page():
             font-family: 'Manrope', sans-serif;
             font-weight: 800;
             font-size: 22px;
-            color: var(--pc-ink);
+            color: var(--pc-ink) !important;
             letter-spacing: -0.03em;
-            margin: 1.8rem 0 0.25rem 0;
+            margin: 1.2rem 0 0.25rem 0;
         }
 
         .section-copy {
-            color: var(--pc-muted);
+            color: #53645A !important;
             font-size: 13px;
+            line-height: 1.55;
             margin-bottom: 1rem;
         }
 
-        .upload-panel {
-            background: white;
-            border: 1px solid var(--pc-border);
-            border-radius: 18px;
-            padding: 18px 20px 10px 20px;
-            box-shadow: 0 5px 20px rgba(35, 65, 45, 0.035);
-        }
-
         .result-title {
-            color: var(--pc-muted);
+            color: #53645A !important;
             font-size: 11px;
             letter-spacing: 0.09em;
             text-transform: uppercase;
@@ -191,7 +215,7 @@ def configure_page():
 
         .result-label {
             font-family: 'Manrope', sans-serif;
-            color: var(--pc-green-dark);
+            color: var(--pc-green-dark) !important;
             font-size: 19px;
             line-height: 1.3;
             font-weight: 800;
@@ -199,32 +223,56 @@ def configure_page():
         }
 
         .confidence-number {
-            color: var(--pc-green-dark);
+            color: var(--pc-green-dark) !important;
             font-family: 'Manrope', sans-serif;
             font-size: 30px;
             font-weight: 800;
             letter-spacing: -0.04em;
         }
 
-        .small-muted {
-            color: var(--pc-muted);
-            font-size: 12px;
-        }
-
-        div.stButton > button[kind="primary"] {
+        /* Primary action buttons: explicitly style the button and every nested label element.
+           This avoids dark text inheriting from Streamlit's default theme on the green button. */
+        div[data-testid="stButton"] > button[kind="primary"],
+        div[data-testid="stButton"] > button[data-testid="stBaseButton-primary"],
+        .stButton > button[kind="primary"] {
             background: var(--pc-green) !important;
             border: 1px solid var(--pc-green) !important;
             border-radius: 12px !important;
-            color: white !important;
+            color: #FFFFFF !important;
+            -webkit-text-fill-color: #FFFFFF !important;
             font-weight: 700 !important;
             min-height: 46px;
             transition: all 0.18s ease;
         }
 
-        div.stButton > button[kind="primary"]:hover {
+        div[data-testid="stButton"] > button[kind="primary"] *,
+        div[data-testid="stButton"] > button[data-testid="stBaseButton-primary"] *,
+        .stButton > button[kind="primary"] * {
+            color: #FFFFFF !important;
+            -webkit-text-fill-color: #FFFFFF !important;
+            opacity: 1 !important;
+        }
+
+        div[data-testid="stButton"] > button[kind="primary"]:hover,
+        div[data-testid="stButton"] > button[data-testid="stBaseButton-primary"]:hover {
             background: var(--pc-green-dark) !important;
             border-color: var(--pc-green-dark) !important;
             transform: translateY(-1px);
+        }
+
+        /* Keep body text readable and avoid low-contrast default grey labels. */
+        [data-testid="stMarkdownContainer"] p:not(.hero-copy),
+        [data-testid="stMarkdownContainer"] li,
+        [data-testid="stFileUploader"] label,
+        [data-testid="stFileUploader"] small,
+        [data-testid="stFileUploader"] span {
+            color: #263B2F !important;
+            -webkit-text-fill-color: #263B2F !important;
+        }
+
+        [data-testid="stMetricLabel"],
+        [data-testid="stCaptionContainer"] {
+            color: #53645A !important;
         }
 
         [data-testid="stFileUploader"] {
@@ -234,20 +282,43 @@ def configure_page():
             padding: 10px;
         }
 
+        [data-testid="stFileUploader"] label,
+        [data-testid="stFileUploader"] small,
+        [data-testid="stFileUploader"] span {
+            color: #263B2F !important;
+        }
+
         [data-testid="stExpander"] {
             border: 1px solid var(--pc-border);
             border-radius: 14px;
             background: white;
         }
 
+        [data-baseweb="tab-list"] {
+            gap: 8px;
+            border-bottom: 1px solid var(--pc-border);
+        }
+
+        [data-baseweb="tab"] {
+            color: #53645A !important;
+            font-weight: 700 !important;
+            border-radius: 10px 10px 0 0;
+            padding: 10px 16px;
+        }
+
+        [data-baseweb="tab"][aria-selected="true"] {
+            color: #164B36 !important;
+            background: #EAF4ED !important;
+        }
+
         .disclaimer {
             background: #F1F5EF;
             border-left: 4px solid #7BA887;
-            color: #53645A;
+            color: #405248 !important;
             border-radius: 8px;
             padding: 12px 15px;
             font-size: 12px;
-            line-height: 1.55;
+            line-height: 1.6;
             margin-top: 1.25rem;
         }
 
@@ -256,13 +327,13 @@ def configure_page():
             margin-top: 2.5rem;
             padding-top: 18px;
             text-align: center;
-            color: var(--pc-muted);
+            color: #53645A !important;
             font-size: 11px;
         }
 
         @media (max-width: 700px) {
             .block-container {
-                padding: 1rem 1rem 2rem 1rem;
+                padding: 1.25rem 1rem 2rem 1rem;
             }
             .hero {
                 padding: 25px 22px;
@@ -319,18 +390,6 @@ def render_summary():
         )
 
 
-def render_upload_heading(max_images):
-    st.markdown(
-        '<div class="section-heading">Analyze leaf images</div>',
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        f'<div class="section-copy">Upload up to {max_images} JPG or PNG images '
-        'in one batch. You can preview them before running classification.</div>',
-        unsafe_allow_html=True,
-    )
-
-
 def render_disclaimer_and_footer():
     st.markdown(
         """
@@ -341,7 +400,6 @@ def render_disclaimer_and_footer():
             conditions, and differences from the training dataset may affect results.
             Confirm important decisions with a qualified agricultural expert.
         </div>
-
         <div class="footer">
             PlantCare AI · K15 Plant Disease Classification<br>
             ResNet18 fine-tuned on the PlantVillage dataset

@@ -1,1 +1,1 @@
-"""UI components for PlantCare AI."""
+"""Streamlit UI components for PlantCare AI."""
